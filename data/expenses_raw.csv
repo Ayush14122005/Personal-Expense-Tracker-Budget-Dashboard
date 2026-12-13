@@ -1,0 +1,41 @@
+expense_id,expense_date,category,subcategory,merchant,amount,payment_method,description
+EXP001,2026-01-02,Food,Groceries,Supermarket,1250,Debit Card,Monthly groceries
+EXP002,2026-01-04,Transport,Metro,Metro Card,120,UPI,Metro recharge
+EXP003,2026-01-05,Education,Books,Book Store,850,UPI,Programming book
+EXP004,2026-01-08,Food,Restaurant,Cafe,540,UPI,Lunch
+EXP005,2026-01-10,Shopping,Clothing,Online,1799,Credit Card,Clothes
+EXP006,2026-01-12,Bills,Internet,ISP,799,UPI,Internet bill
+EXP007,2026-01-15,Transport,Cab,App,320,UPI,Cab ride
+EXP008,2026-01-18,Food,Groceries,Supermarket,980,Debit Card,Groceries
+EXP009,2026-01-20,Entertainment,Movies,Cinema,450,Credit Card,Movie
+EXP010,2026-01-22,Education,Course,Online,1499,UPI,Online course
+EXP011,2026-01-25,Health,Pharmacy,Medical Store,360,UPI,First aid
+EXP012,2026-01-28,Food,Restaurant,Restaurant,620,UPI,Dinner
+EXP013,2026-02-01,Food,Groceries,Supermarket,1350,Debit Card,Groceries
+EXP014,2026-02-03,Transport,Metro,Metro Card,200,UPI,Metro recharge
+EXP015,2026-02-06,Education,Stationery,Stationery Shop,430,Cash,Notebooks
+EXP016,2026-02-09,Shopping,Electronics,Online,2499,Credit Card,Mouse
+EXP017,2026-02-11,Bills,Mobile,Telecom,399,UPI,Mobile bill
+EXP018,2026-02-14,Food,Restaurant,Cafe,680,UPI,Dinner
+EXP019,2026-02-17,Transport,Bus,Bus,100,Cash,Bus pass
+EXP020,2026-02-20,Entertainment,Games,Online,599,UPI,Game
+EXP021,2026-02-23,Health,Pharmacy,Medical Store,250,UPI,Medicine
+EXP022,2026-02-26,Food,Groceries,Supermarket,1100,Debit Card,Groceries
+EXP023,2026-03-02,Food,Groceries,Supermarket,1420,Debit Card,Groceries
+EXP024,2026-03-04,Transport,Metro,Metro Card,180,UPI,Metro recharge
+EXP025,2026-03-07,Education,Exam Fee,College,1200,UPI,Exam fee
+EXP026,2026-03-10,Shopping,Clothing,Online,999,UPI,T-shirt
+EXP027,2026-03-12,Bills,Electricity,Utility,1150,UPI,Electricity bill
+EXP028,2026-03-15,Food,Restaurant,Cafe,450,UPI,Snacks
+EXP029,2026-03-18,Transport,Cab,App,280,UPI,Cab ride
+EXP030,2026-03-21,Entertainment,Movies,Cinema,500,Credit Card,Movie
+EXP031,2026-03-24,Health,Pharmacy,Medical Store,420,UPI,Medicine
+EXP032,2026-03-27,Food,Groceries,Supermarket,1250,Debit Card,Groceries
+EXP033,2026-03-29,Food,Refund,Online,-350,UPI,Refund for cancelled order
+EXP034,2026-03-30,,Miscellaneous,Local Shop,300,Cash,Uncategorised; review category
+EXP035,2026-03-31,Education,Course,Online,799,UPI,Course subscription
+EXP036,2026-04-02,Food,Groceries,Supermarket,1320,Debit Card,Groceries
+EXP037,2026-04-05,Transport,Metro,Metro Card,200,UPI,Metro recharge
+EXP038,2026-04-08,Bills,Internet,ISP,799,UPI,Internet bill
+EXP039,2026-04-12,Food,Restaurant,Cafe,560,UPI,Lunch
+EXP040,2026-04-16,Shopping,Accessories,Online,650,UPI,Phone cover
