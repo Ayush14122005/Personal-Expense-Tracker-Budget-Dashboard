@@ -1,57 +1,171 @@
 # Personal Expense Tracker and Budget Dashboard
-## Project Report — ABES B.Tech Data Analyst
+## Project Report — ABES B.Tech Data Analytics Project
 
 ### 1. Abstract
-The Personal Expense Tracker and Budget Dashboard is a data analytics project that organises personal spending records, analyses expenses by category and month, and compares actual expenditure with planned budgets. Python and pandas are used for data cleaning and analysis, Oracle SQL is used for structured storage and budget queries, PL/SQL provides a budget-check procedure, and Power BI is used to present interactive insights.
+The Personal Expense Tracker and Budget Dashboard is a data analytics project developed to analyse personal income and expenses. It uses a Kaggle dataset containing 277 transaction records. Python is used for data processing and analysis, Oracle SQL is used for structured data storage and queries, and Microsoft Power BI is used to create an interactive dashboard.
 
-### 2. Problem statement
-People often record daily expenses in separate places and find it difficult to understand where their money is spent. This project provides a single analytical view of expenses, refunds, monthly trends and budget status.
+The project provides insights into total income, total expenses, net savings, category-wise spending, monthly financial trends, and account-wise expenses.
+
+### 2. Problem Statement
+Managing personal finances can be difficult when income and expense records are stored in different places. People may not easily identify their major spending categories or understand how their expenses change over time.
+
+This project provides a centralised analytical dashboard to help users understand their financial activities and make better spending decisions.
 
 ### 3. Objectives
-- Clean and standardise transaction data.
-- Categorise expenses and retain uncategorised rows for review.
-- Separate expenses and refunds.
-- Calculate monthly and category-wise net spending.
-- Compare actual spending against monthly category budgets.
-- Present results using interactive charts and slicers.
+- Analyse personal income and expense records.
+- Clean and validate transaction data using Python.
+- Calculate total income, total expenses and net savings.
+- Analyse expenses by category.
+- Compare monthly income and expenses.
+- Analyse expenses by account.
+- Store transaction records in an Oracle SQL database.
+- Build an interactive Power BI dashboard using slicers and visualisations.
 
-### 4. Scope
-The supplied dataset is a small illustrative sample created for demonstrating the workflow. It is not real bank data. The design can be extended to larger datasets and user-entered transactions.
+### 4. Dataset Description
+The project uses the Kaggle dataset **My Expenses Data**.
 
-### 5. Methodology
-1. Collect transaction and budget CSV files.
-2. Validate dates and numeric amounts.
-3. Replace blank categories with `Uncategorised`.
-4. Remove rows with missing essential fields and duplicate transaction IDs.
-5. Export cleaned data and create monthly/category summaries.
-6. Load cleaned transactions and budgets into Oracle tables.
-7. Use SQL views and queries for monthly/category analysis.
-8. Run the PL/SQL procedure to print budget status.
-9. Build a Power BI report with KPI cards, category chart, trend chart and budget comparison.
+Dataset source: https://www.kaggle.com/datasets/tharunprabu/my-expenses-data
 
-### 6. Key performance indicators
-- Total Expenses: total of positive transaction values.
-- Total Refunds: absolute total of negative transaction values.
-- Net Spend: expenses minus refunds.
-- Transaction Count: number of valid transaction records.
-- Budget Variance: actual net spend minus planned budget.
-- Budget Status: exceeded when actual net spend is greater than budget.
+Dataset details:
+- Total records: 277
+- Expense records: 231
+- Income records: 46
+- INR records: 276
+- USD records: 1
+- Date range: November 2021 to March 2022
 
-### 7. Data quality handling
-Blank categories are labelled `Uncategorised`; negative amounts are treated as refunds; invalid dates and missing amounts are excluded; duplicate expense IDs are removed. The sample intentionally includes a refund and an uncategorised row to demonstrate these cases.
+The dataset contains fields such as Date, Account, Category, Subcategory, Note, INR, Income/Expense, Amount and Currency.
 
-### 8. Expected outputs
-- Clean transaction CSV.
-- Monthly and category summary CSV files.
-- Oracle tables, views and SQL outputs.
-- PL/SQL budget status messages.
-- Power BI overview and budget-monitoring pages.
+The INR column is used as the standardised amount for financial calculations.
 
-### 9. Limitations
-The sample dataset is illustrative and relatively small. The PL/SQL procedure reports budget status but does not send external notifications. Power BI visuals and the `.pbix` file must be created and saved in Power BI Desktop.
+### 5. Tools and Technologies
+- **Python:** Data cleaning, validation and financial analysis.
+- **Pandas / CSV:** Data handling and processing.
+- **Oracle SQL:** Database creation, transaction storage and SQL queries.
+- **PL/SQL:** Database programming and procedure implementation.
+- **Microsoft Power BI:** Interactive dashboard development.
+- **Visual Studio Code:** Writing and managing project files.
+- **GitHub:** Project version control and code hosting.
 
-### 10. Future scope
-The project can be extended with a web/mobile entry form, recurring expense detection, user authentication, automatic bank statement import, and predictive monthly budget recommendations.
+### 6. Methodology
+1. Download the expense dataset from Kaggle.
+2. Import the CSV file into the project data folder.
+3. Inspect the dataset structure and column names.
+4. Validate transaction dates and financial amounts using Python.
+5. Separate income and expense records.
+6. Calculate total income, total expenses and net savings.
+7. Generate monthly, category-wise and account-wise summaries.
+8. Generate SQL INSERT statements using Python.
+9. Create an Oracle database table and insert the 277 transaction records.
+10. Verify the database records using SQL queries.
+11. Import the dataset into Power BI.
+12. Create KPI cards, charts and interactive slicers.
+13. Arrange and format the dashboard and test its interactions.
 
-### 11. Conclusion
-The project demonstrates an end-to-end data analytics workflow using Python, Oracle SQL/PLSQL and Power BI. It converts raw transaction data into structured summaries and actionable budget insights.
+### 7. Python Analysis Results
+
+The Python analysis successfully processed all 277 records.
+
+| Metric | Result |
+|---|---:|
+| Valid records | 277 |
+| Skipped records | 0 |
+| Total Income | ₹54,754.00 |
+| Total Expenses | ₹59,024.00 |
+| Net Savings | -₹4,270.00 |
+
+**Net Savings Formula:**
+
+Net Savings = Total Income - Total Expenses
+
+A negative net savings value indicates that total expenses were greater than total income during the dataset period.
+
+### 8. Monthly Financial Summary
+
+| Month | Income (₹) | Expenses (₹) | Savings (₹) |
+|---|---:|---:|---:|
+| November 2021 | 4,003.00 | 3,620.40 | 382.60 |
+| December 2021 | 12,310.00 | 16,334.44 | -4,024.44 |
+| January 2022 | 19,641.00 | 20,679.51 | -1,038.51 |
+| February 2022 | 18,200.00 | 17,864.65 | 335.35 |
+| March 2022 | 600.00 | 525.00 | 75.00 |
+
+The monthly analysis helps identify periods when expenses were higher or lower than income.
+
+### 9. Oracle SQL Implementation
+
+Oracle Live SQL was used to create a transaction table named `kaggle_transactions`.
+
+The table stores:
+- Transaction ID
+- Transaction Date
+- Account Name
+- Category
+- Subcategory
+- Description
+- Amount in INR
+- Transaction Type
+- Original Amount
+- Currency
+
+Python was used to generate SQL INSERT statements from the Kaggle dataset.
+
+**Database verification:**
+- Total records inserted: 277
+- Income and expense records were verified using SQL GROUP BY queries.
+- Transaction amounts were stored in the Oracle database.
+
+### 10. Power BI Dashboard
+
+An interactive dashboard was created in Microsoft Power BI using the Kaggle expense dataset.
+
+**A. KPI Cards**
+1. Total Income — ₹54,754
+2. Total Expenses — ₹59,024
+3. Net Savings — -₹4,270
+
+**B. Charts**
+1. Category-wise Expenses — Displays spending across different categories.
+2. Monthly Income vs Expenses — Compares monthly income and expenses.
+3. Account-wise Expenses — Displays expenses for different accounts.
+
+**C. Interactive Slicers**
+- Category
+- Date
+- Income/Expense Type
+- Currency
+
+The slicers were tested, and the dashboard visuals update when selections are changed.
+
+### 11. Data Quality and Validation
+- All 277 transaction records were successfully processed.
+- No records were skipped during Python analysis.
+- Income and expense records were separated using the transaction type.
+- INR values were used for consistent financial calculations.
+- The original currency and amount fields were retained for reference.
+- Oracle SQL record count was verified against the source dataset.
+- Power BI slicers were tested for interactive filtering.
+
+### 12. Limitations
+- The dataset contains a limited number of historical transactions.
+- The dataset covers November 2021 to March 2022.
+- The dashboard analyses recorded financial transactions and does not connect directly to bank accounts.
+- The current dashboard focuses on income and expense analysis; automated budget alerts are not implemented.
+- Financial insights depend on the accuracy and completeness of the source dataset.
+
+### 13. Future Scope
+The project can be extended with:
+- Monthly budget creation and budget-versus-expense analysis.
+- Automatic expense tracking.
+- User authentication.
+- Bank statement import.
+- Expense prediction using machine learning.
+- Monthly financial reports and notifications.
+- A web or mobile application.
+
+### 14. Conclusion
+The Personal Expense Tracker and Budget Dashboard demonstrates an end-to-end data analytics workflow using Python, Oracle SQL and Microsoft Power BI.
+
+The project successfully processes 277 Kaggle transaction records, calculates important financial indicators, stores the records in an Oracle database and presents interactive financial insights through a Power BI dashboard.
+
+It helps users understand their income, expenses, savings and spending patterns through clear data visualisations.

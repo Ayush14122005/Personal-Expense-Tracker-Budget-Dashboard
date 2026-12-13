@@ -1,53 +1,115 @@
+
+import csv
 from pathlib import Path
-import pandas as pd
+from datetime import datetime
+from collections import defaultdict
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "expenses_raw.csv"
-OUT = ROOT / "data" / "expenses_clean.csv"
-BUDGET = ROOT / "data" / "monthly_budgets.csv"
+# Project folders
+ROOT = Path(__file__).resolve().parent.parent
+INPUT_FILE = ROOT / "data" / "kaggle_expenses.csv"
+OUTPUT_DIR = ROOT / "python" / "output"
+OUTPUT_DIR.mkdir(exist_ok=True)
 
-def clean_expenses():
-    df = pd.read_csv(RAW)
-    df["expense_date"] = pd.to_datetime(df["expense_date"], errors="coerce")
-    df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
-    # A blank category is explicitly retained as "Uncategorised" for review.
-    df["category"] = df["category"].fillna("").astype(str).str.strip()
-    df.loc[df["category"].eq(""), "category"] = "Uncategorised"
-    df["subcategory"] = df["subcategory"].fillna("Other").astype(str).str.strip()
-    df["merchant"] = df["merchant"].fillna("Unknown").astype(str).str.strip()
-    df["month"] = df["expense_date"].dt.strftime("%Y-%m")
-    df["transaction_type"] = df["amount"].apply(lambda x: "Refund" if x < 0 else "Expense")
-    df["expense_amount"] = df["amount"].clip(lower=0)
-    df["refund_amount"] = (-df["amount"]).clip(lower=0)
-    # Remove unusable rows and duplicate transaction IDs.
-    before = len(df)
-    df = df.dropna(subset=["expense_id", "expense_date", "amount"])
-    df = df.drop_duplicates(subset=["expense_id"])
-    df.to_csv(OUT, index=False, date_format="%Y-%m-%d")
-    print(f"Rows read: {before}; rows exported: {len(df)}")
-    print(f"Duplicate IDs removed: {before - len(df)}")
-    print(f"Uncategorised rows: {(df['category'] == 'Uncategorised').sum()}")
-    print(f"Refund rows: {(df['transaction_type'] == 'Refund').sum()}")
-    print(f"Clean file: {OUT}")
-    return df
+income_total = 0.0
+expense_total = 0.0
+valid_records = 0
+skipped_records = 0
 
-def create_summary(df):
-    # Net spend = positive expenses less refunds.
-    monthly = df.groupby("month", as_index=False).agg(
-        total_expenses=("expense_amount", "sum"),
-        total_refunds=("refund_amount", "sum")
+monthly = defaultdict(lambda: {"Income": 0.0, "Expense": 0.0})
+categories = defaultdict(float)
+accounts = defaultdict(float)
+
+with open(INPUT_FILE, "r", encoding="utf-8-sig", newline="") as file:
+    reader = csv.reader(file)
+    headers = next(reader)
+
+    for row in reader:
+        if len(row) < 11:
+            skipped_records += 1
+            continue
+
+        try:
+            date_text = row[0].strip()
+            try:
+                transaction_date = datetime.strptime(
+                    date_text, "%m/%d/%Y %H:%M"
+                )
+            except ValueError:
+                transaction_date = datetime.strptime(
+                    date_text, "%m/%d/%Y"
+                )
+
+            amount_inr = float(row[5])
+            transaction_type = row[6].strip().title()
+            category = row[2].strip() or "Uncategorised"
+            account = row[1].strip() or "Unknown"
+
+            if transaction_type not in ("Income", "Expense"):
+                skipped_records += 1
+                continue
+
+            valid_records += 1
+            month = transaction_date.strftime("%Y-%m")
+            monthly[month][transaction_type] += amount_inr
+
+            if transaction_type == "Income":
+                income_total += amount_inr
+            else:
+                expense_total += amount_inr
+                categories[category] += amount_inr
+                accounts[account] += amount_inr
+
+        except (ValueError, IndexError):
+            skipped_records += 1
+
+net_savings = income_total - expense_total
+
+print("===== PERSONAL EXPENSE TRACKER =====")
+print("Valid records:", valid_records)
+print("Skipped records:", skipped_records)
+print(f"Total Income: Rs. {income_total:.2f}")
+print(f"Total Expenses: Rs. {expense_total:.2f}")
+print(f"Net Savings: Rs. {net_savings:.2f}")
+
+print("\n===== MONTHLY SUMMARY =====")
+for month in sorted(monthly):
+    income = monthly[month]["Income"]
+    expense = monthly[month]["Expense"]
+    print(
+        f"{month}: Income Rs. {income:.2f}, "
+        f"Expenses Rs. {expense:.2f}, "
+        f"Savings Rs. {income - expense:.2f}"
     )
-    monthly["net_spend"] = monthly["total_expenses"] - monthly["total_refunds"]
-    category = df.groupby("category", as_index=False).agg(
-        total_expenses=("expense_amount", "sum"),
-        total_refunds=("refund_amount", "sum")
-    )
-    category["net_spend"] = category["total_expenses"] - category["total_refunds"]
-    monthly.to_csv(ROOT / "data" / "monthly_summary.csv", index=False)
-    category.to_csv(ROOT / "data" / "category_summary.csv", index=False)
-    print("\\nMONTHLY SUMMARY\\n", monthly.to_string(index=False))
-    print("\\nCATEGORY SUMMARY\\n", category.to_string(index=False))
 
-if __name__ == "__main__":
-    clean = clean_expenses()
-    create_summary(clean)
+def save_csv(filename, headers, rows):
+    with open(OUTPUT_DIR / filename, "w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(headers)
+        writer.writerows(rows)
+
+save_csv(
+    "monthly_summary.csv",
+    ["Month", "Income", "Expenses", "Net Savings"],
+    [
+        [month, values["Income"], values["Expense"],
+         values["Income"] - values["Expense"]]
+        for month, values in sorted(monthly.items())
+    ]
+)
+
+save_csv(
+    "category_expenses.csv",
+    ["Category", "Total Expenses"],
+    sorted(categories.items(), key=lambda item: item[1], reverse=True)
+)
+
+save_csv(
+    "account_summary.csv",
+    ["Account", "Total Expenses"],
+    sorted(accounts.items(), key=lambda item: item[1], reverse=True)
+)
+
+print("\nReports saved in:", OUTPUT_DIR)
+print("Created: monthly_summary.csv")
+print("Created: category_expenses.csv")
+print("Created: account_summary.csv")
